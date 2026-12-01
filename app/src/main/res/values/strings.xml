@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AirNgePlay</string>
+
+    <string name="screen_title">Jembatan AirPlay</string>
+    <string name="status_searching">Mencari speaker AirPlay</string>
+    <string name="status_no_speakers">Pastikan speaker dan HP ini terhubung ke Wi-Fi yang sama.</string>
+    <string name="status_permission_denied">Izin mikrofon dibutuhkan untuk menangkap audio sistem.</string>
+    <string name="status_projection_denied">Izin perekaman layar dibatalkan.</string>
+    <string name="action_stop">Hentikan</string>
+    <string name="section_speakers">Speaker di jaringan</string>
+    <string name="section_equalizer">Equalizer</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_expand_equalizer">Buka equalizer</string>
+    <string name="action_collapse_equalizer">Tutup equalizer</string>
+    <string name="eq_preset_custom">Kustom</string>
+    <string name="eq_gain_value">%+d dB</string>
+    <string name="eq_gain_zero">0 dB</string>
+    <string name="eq_band_60_name">Bass</string>
+    <string name="eq_band_60_hint">60 Hz · dentuman, kick drum, bass betot</string>
+    <string name="eq_band_230_name">Bass atas</string>
+    <string name="eq_band_230_hint">230 Hz · badan suara, rasa hangat</string>
+    <string name="eq_band_910_name">Tengah (mid)</string>
+    <string name="eq_band_910_hint">910 Hz · vokal, gitar, piano</string>
+    <string name="eq_band_3600_name">Tengah atas</string>
+    <string name="eq_band_3600_hint">3.6 kHz · kejernihan vokal, petikan</string>
+    <string name="eq_band_14000_name">Treble</string>
+    <string name="eq_band_14000_hint">14 kHz · kilau, cymbal, hi-hat</string>
+    <string name="eq_hint">Geser ke kanan untuk menambah, ke kiri untuk mengurangi.</string>
+    <string name="label_streaming_to">Sedang mengirim ke</string>
+    <string name="label_active">Aktif</string>
+    <string name="action_volume_down_description">Kecilkan volume speaker</string>
+    <string name="action_volume_up_description">Besarkan volume speaker</string>
+
+    <string name="notification_channel_name">Jembatan AirPlay</string>
+    <string name="notification_title">AirNgePlay sedang streaming</string>
+    <string name="volume_label">Volume speaker: %1$d/%2$d</string>
+    <string name="action_enable_volume_keys">Pakai tombol volume HP</string>
+    <string name="accessibility_label">AirNgePlay tombol volume</string>
+    <string name="accessibility_description">Selama AirNgePlay streaming, tombol volume HP mengatur volume speaker AirPlay. Tidak membaca isi layar dan tidak berpengaruh saat streaming mati.</string>
+</resources>
