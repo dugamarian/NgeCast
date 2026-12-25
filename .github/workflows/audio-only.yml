@@ -1,0 +1,48 @@
+name: Build NgeCast without accessibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audio-only.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: a34aaaedc129680e061b30d48183f0fe50e7c99c
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Remove optional global volume key integration from pinned sources
+        working-directory: app/src/main
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('AndroidManifest.xml')
+          s = p.read_text()
+          start = s.rindex('<service', 0, s.index('android:name=".VolumeKeyService"'))
+          p.write_text(s[:start] + s[s.index('</service>', start)+10:])
+          PY
+          cd java/com/example/airngeplay
+          sed -i '144,146d;156,165d;423,432d;/import android.provider.Settings/d;/volumeKeysEnabled:/d;/volumeKeysEnabled =/d;/onEnableVolumeKeys/d;s/if (volumeKeysEnabled) 16.dp else 4.dp/16.dp/' MainActivity.kt
+          sed -i '/VolumeKeyService.instance/d' BridgeService.kt
+          rm VolumeKeyService.kt ../../../../res/xml/volume_key_service.xml
+          ! grep -nE 'VolumeKeyService|volumeKeysEnabled|onEnableVolumeKeys' MainActivity.kt BridgeService.kt
+      - run: bash ./gradlew --no-daemon :app:assembleDebug
+      - name: Verify packaged manifest
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/manifest.xml"
+          cat "$RUNNER_TEMP/manifest.xml"
+          if grep -Ei 'accessibility|VolumeKeyService' "$RUNNER_TEMP/manifest.xml"; then exit 1; fi
+          grep -q 'BridgeService' "$RUNNER_TEMP/manifest.xml"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: NgeCast-audio-only
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
