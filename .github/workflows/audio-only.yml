@@ -30,7 +30,7 @@ jobs:
           p.write_text(s[:start] + s[s.index('</service>', start)+10:])
           PY
           cd java/com/example/airngeplay
-          sed -i '144,146d;156,165d;423,432d;/import android.provider.Settings/d;/volumeKeysEnabled:/d;/volumeKeysEnabled =/d;/onEnableVolumeKeys/d;s/if (volumeKeysEnabled) 16.dp else 4.dp/16.dp/' MainActivity.kt
+          sed -i '79d;144,146d;156,165d;423,432d;/import android.provider.Settings/d;/volumeKeysEnabled:/d;/volumeKeysEnabled =/d;/onEnableVolumeKeys/d;s/if (volumeKeysEnabled) 16.dp else 4.dp/16.dp/' MainActivity.kt
           sed -i '/VolumeKeyService.instance/d' BridgeService.kt
           rm VolumeKeyService.kt ../../../../res/xml/volume_key_service.xml
           ! grep -nE 'VolumeKeyService|volumeKeysEnabled|onEnableVolumeKeys' MainActivity.kt BridgeService.kt
